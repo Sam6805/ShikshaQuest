@@ -1,7 +1,8 @@
 const express = require('express')
 const { DailyChallenge } = require('../models/DailyChallenge')
 const { User } = require('../models/User')
-const { authenticate } = require('../middleware/auth')
+const { requireAuth } = require('../middleware/auth')
+const { checkAndAwardAchievements, updateUserLevel, updateStreaks } = require('../utils/achievements')
 
 const router = express.Router()
 
@@ -12,7 +13,7 @@ const getTodayString = () => {
 }
 
 // GET today's challenge
-router.get('/today', authenticate, async (req, res, next) => {
+router.get('/today', requireAuth, async (req, res, next) => {
   try {
     const today = getTodayString()
     let challenge = await DailyChallenge.findOne({ date: today, active: true })
@@ -60,7 +61,7 @@ router.get('/today', authenticate, async (req, res, next) => {
 })
 
 // GET all daily challenges
-router.get('/', authenticate, async (req, res, next) => {
+router.get('/', requireAuth, async (req, res, next) => {
   try {
     const challenges = await DailyChallenge.find({ active: true }).sort({ date: -1 }).limit(30)
     res.json(challenges)
@@ -70,7 +71,7 @@ router.get('/', authenticate, async (req, res, next) => {
 })
 
 // POST complete daily challenge
-router.post('/complete', authenticate, async (req, res, next) => {
+router.post('/complete', requireAuth, async (req, res, next) => {
   try {
     const { date, score } = req.body // score: percentage (0-100)
 
@@ -104,12 +105,12 @@ router.post('/complete', authenticate, async (req, res, next) => {
       .toISOString()
       .split('T')[0]
 
-    // Check if last active date was yesterday (maintain streak)
-    if (user.gamification.lastActiveDate === yesterday) {
-      user.gamification.streakDays += 1
+    // Update streaks using the new utility
+    updateStreaks(user)
+
+    // If streak was maintained, apply bonus
+    if (user.gamification.streak > 1) {
       xpGain = Math.floor(xpGain * challenge.streakMultiplier)
-    } else if (user.gamification.lastActiveDate !== today) {
-      user.gamification.streakDays = 1
     }
 
     user.gamification.lastActiveDate = today
@@ -124,7 +125,13 @@ router.post('/complete', authenticate, async (req, res, next) => {
     user.gamification.xp += xpGain
     user.gamification.coins += challenge.coinReward
 
+    // Update level
+    updateUserLevel(user)
+
     await user.save()
+
+    // Check for achievements
+    const newBadges = await checkAndAwardAchievements(user)
 
     // Track completion
     challenge.completions.push({
@@ -137,10 +144,11 @@ router.post('/complete', authenticate, async (req, res, next) => {
       success: true,
       xpGained: xpGain,
       coinsGained: challenge.coinReward,
-      streakDays: user.gamification.streakDays,
+      streakDays: user.gamification.streak,
       totalXP: user.gamification.xp,
       totalCoins: user.gamification.coins,
-      message: `Daily challenge completed! ${user.gamification.streakDays}-day streak!`,
+      message: `Daily challenge completed! ${user.gamification.streak}-day streak!`,
+      newBadges: newBadges || [],
     })
   } catch (error) {
     next(error)

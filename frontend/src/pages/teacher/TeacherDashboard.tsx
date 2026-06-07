@@ -3,6 +3,7 @@ import { useAuth } from '../../features/auth/authContext'
 import { apiFetch, ApiError } from '../../services/api'
 import { useTranslation } from 'react-i18next'
 import { motion } from 'framer-motion'
+import { TeacherAnalyticsEnhanced } from '../../components/teacher/TeacherAnalyticsEnhanced'
 
 type TeacherStats = {
   totalStudents: number
@@ -430,6 +431,15 @@ export function TeacherDashboard() {
           </motion.div>
         </motion.div>
       )}
+
+      {/* Enhanced Analytics */}
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="card p-6 mt-12"
+      >
+        <TeacherAnalyticsEnhanced />
+      </motion.div>
     </div>
   )
 }

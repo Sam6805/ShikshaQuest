@@ -3,6 +3,7 @@ const { z } = require('zod')
 const { requireAuth } = require('../middleware/auth')
 const { validate } = require('../middleware/validate')
 const { HttpError } = require('../utils/httpError')
+const { checkAndAwardAchievements, updateUserLevel, updateStreaks } = require('../utils/achievements')
 const { Quiz } = require('../models/Quiz')
 const { QuizResult } = require('../models/QuizResult')
 const { User } = require('../models/User')
@@ -92,14 +93,27 @@ router.post(
       const xpDelta = Math.round((quiz.xpReward ?? 30) * (score / Math.max(total, 1)))
       const coinDelta = score === total ? quiz.coinReward ?? 10 : Math.floor((quiz.coinReward ?? 10) / 2)
 
-      await User.updateOne(
-        { _id: req.user._id },
-        {
-          $inc: { 'gamification.xp': xpDelta, 'gamification.coins': coinDelta },
-        },
-      )
+      const user = await User.findById(req.user._id)
+      user.gamification.xp += xpDelta
+      user.gamification.coins += coinDelta
 
-      res.json({ ok: true, score, total, xpDelta, coinDelta })
+      // Count quizzes passed
+      if (score === total) {
+        user.gamification.quizzesPassed = (user.gamification.quizzesPassed || 0) + 1
+      }
+
+      // Update level based on XP
+      updateUserLevel(user)
+
+      // Update streaks
+      updateStreaks(user)
+
+      await user.save()
+
+      // Check for achievements
+      const newBadges = await checkAndAwardAchievements(user)
+
+      res.json({ ok: true, score, total, xpDelta, coinDelta, newBadges: newBadges || [] })
     } catch (err) {
       next(err)
     }

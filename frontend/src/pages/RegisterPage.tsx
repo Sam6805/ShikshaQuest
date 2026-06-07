@@ -39,8 +39,7 @@ export function RegisterPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md">
-      <div className="card p-6">
+    <div className="card p-6">
         <div className="text-2xl font-extrabold">{t('register')}</div>
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
           By default, registration creates a student account. Teachers and admins are managed by admins.
@@ -112,7 +111,6 @@ export function RegisterPage() {
             {t('login')}
           </Link>
         </div>
-      </div>
     </div>
   )
 }

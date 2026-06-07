@@ -1,6 +1,7 @@
 import React from 'react'
 import { createBrowserRouter } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
+import { PublicShell } from '../components/layout/PublicShell'
 import { RequireRole } from '../components/auth/RequireRole'
 import { LandingPage } from '../pages/LandingPage'
 import { LoginPage } from '../pages/LoginPage'
@@ -19,15 +20,23 @@ import { UnauthorizedPage } from '../pages/UnauthorizedPage'
 import { StudentDashboard } from '../pages/student/StudentDashboard'
 import { TeacherDashboard } from '../pages/teacher/TeacherDashboard'
 import { AdminDashboard } from '../pages/admin/AdminDashboard'
+import { MissionPlayerPage } from '../pages/MissionPlayerPage'
+import { BadgeShowcasePage } from '../pages/BadgeShowcasePage'
 import AvatarSelection from '../components/gamification/AvatarSelection'
 import VillageView from '../components/gamification/VillageView'
 import LearningMap from '../components/gamification/LearningMap'
 
 export const router = createBrowserRouter([
   { path: '/', element: <LandingPage /> },
-  { path: '/login', element: <LoginPage /> },
-  { path: '/register', element: <RegisterPage /> },
   { path: '/unauthorized', element: <UnauthorizedPage /> },
+
+  {
+    element: <PublicShell />,
+    children: [
+      { path: '/login', element: <LoginPage /> },
+      { path: '/register', element: <RegisterPage /> },
+    ],
+  },
 
   {
     element: <AppShell />,
@@ -51,6 +60,8 @@ export const router = createBrowserRouter([
           { path: '/village', element: <VillageView /> },
           { path: '/learning-map', element: <LearningMap /> },
           { path: '/missions', element: <LearningMap /> },
+          { path: '/missions/:missionSlug', element: <MissionPlayerPage /> },
+          { path: '/badges', element: <BadgeShowcasePage /> },
 
           { path: '/student', element: <StudentDashboard /> },
           {

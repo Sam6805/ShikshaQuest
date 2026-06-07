@@ -1,12 +1,12 @@
 const express = require('express')
 const { Village } = require('../models/Village')
 const { User } = require('../models/User')
-const { authenticate } = require('../middleware/auth')
+const { requireAuth } = require('../middleware/auth')
 
 const router = express.Router()
 
 // GET student's village
-router.get('/', authenticate, async (req, res, next) => {
+router.get('/', requireAuth, async (req, res, next) => {
   try {
     let village = await Village.findOne({ userId: req.user.id })
 
@@ -31,7 +31,7 @@ router.get('/', authenticate, async (req, res, next) => {
 })
 
 // GET village by user ID (teacher view)
-router.get('/user/:userId', authenticate, async (req, res, next) => {
+router.get('/user/:userId', requireAuth, async (req, res, next) => {
   try {
     // Only teachers can view student villages
     const user = await User.findById(req.user.id)
@@ -51,7 +51,7 @@ router.get('/user/:userId', authenticate, async (req, res, next) => {
 })
 
 // POST unlock building
-router.post('/unlock-building', authenticate, async (req, res, next) => {
+router.post('/unlock-building', requireAuth, async (req, res, next) => {
   try {
     const { buildingId } = req.body
 
@@ -113,7 +113,7 @@ router.post('/unlock-building', authenticate, async (req, res, next) => {
 })
 
 // POST update village
-router.post('/update', authenticate, async (req, res, next) => {
+router.post('/update', requireAuth, async (req, res, next) => {
   try {
     const { name, description } = req.body
 

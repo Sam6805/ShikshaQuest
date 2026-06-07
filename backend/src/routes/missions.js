@@ -1,12 +1,13 @@
 const express = require('express')
 const { Mission } = require('../models/Mission')
 const { User } = require('../models/User')
-const { authenticate } = require('../middleware/auth')
+const { requireAuth } = require('../middleware/auth')
+const { checkAndAwardAchievements, updateUserLevel, updateStreaks } = require('../utils/achievements')
 
 const router = express.Router()
 
 // GET all missions
-router.get('/', authenticate, async (req, res, next) => {
+router.get('/', requireAuth, async (req, res, next) => {
   try {
     const missions = await Mission.find({ active: true }).sort({ difficulty: 1 })
     res.json(missions)
@@ -16,7 +17,7 @@ router.get('/', authenticate, async (req, res, next) => {
 })
 
 // GET mission by slug
-router.get('/:slug', authenticate, async (req, res, next) => {
+router.get('/:slug', requireAuth, async (req, res, next) => {
   try {
     const mission = await Mission.findOne({ slug: req.params.slug, active: true })
     if (!mission) {
@@ -29,7 +30,7 @@ router.get('/:slug', authenticate, async (req, res, next) => {
 })
 
 // POST complete mission
-router.post('/:slug/complete', authenticate, async (req, res, next) => {
+router.post('/:slug/complete', requireAuth, async (req, res, next) => {
   try {
     const { answers, score } = req.body // score: percentage (0-100)
 
@@ -67,8 +68,16 @@ router.post('/:slug/complete', authenticate, async (req, res, next) => {
       user.gamification.xp += xpGain
       user.gamification.coins += coinGain
 
-      // Check for achievements
+      // Update level
+      updateUserLevel(user)
+
+      // Update streaks
+      updateStreaks(user)
+
       await user.save()
+
+      // Check for achievements
+      const newBadges = await checkAndAwardAchievements(user)
 
       res.json({
         success: true,
@@ -77,6 +86,7 @@ router.post('/:slug/complete', authenticate, async (req, res, next) => {
         totalXP: user.gamification.xp,
         totalCoins: user.gamification.coins,
         message: 'Mission completed! Village problem solved!',
+        newBadges: newBadges || [],
       })
     } else {
       // Replay: smaller reward (50% of original)
@@ -85,7 +95,17 @@ router.post('/:slug/complete', authenticate, async (req, res, next) => {
 
       user.gamification.xp += replayXP
       user.gamification.coins += replayCoins
+
+      // Update level
+      updateUserLevel(user)
+
+      // Update streaks
+      updateStreaks(user)
+
       await user.save()
+
+      // Check for achievements
+      const newBadges = await checkAndAwardAchievements(user)
 
       res.json({
         success: true,
@@ -95,6 +115,7 @@ router.post('/:slug/complete', authenticate, async (req, res, next) => {
         totalCoins: user.gamification.coins,
         message: 'Mission replay completed! (Reduced rewards)',
         isReplay: true,
+        newBadges: newBadges || [],
       })
     }
   } catch (error) {

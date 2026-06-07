@@ -454,15 +454,23 @@ async function seedData({ wipe = true } = {}) {
       coinReward: 50,
       questions: [
         {
+          id: 'wq1',
           type: 'mcq',
-          prompt: { en: 'What is the main source of fresh water?', hi: 'मीठे पानी का मुख्य स्रोत क्या है?', mr: 'गोड पाण्याचा मुख्य स्रोत काय आहे?' },
-          choices: { en: ['Rivers and Lakes', 'Ocean', 'Underground', 'All of above'], hi: ['नदियाँ और झीलें', 'समुद्र', 'भूमिगत', 'उपरोक्त सभी'] },
-          correctAnswer: 0,
+          text: { en: 'What is the main source of fresh water?', hi: 'मीठे पानी का मुख्य स्रोत क्या है?', mr: 'गोड पाण्याचा मुख्य स्रोत काय आहे?' },
+          options: [
+            { label: { en: 'Rivers and Lakes', hi: 'नदियाँ और झीलें', mr: 'नद्या आणि तलाव' }, isCorrect: true },
+            { label: { en: 'Ocean', hi: 'समुद्र', mr: 'समुद्र' }, isCorrect: false },
+            { label: { en: 'Underground only', hi: 'केवल भूमिगत', mr: 'फक्त भूमिगत' }, isCorrect: false },
+            { label: { en: 'Rain only', hi: 'केवल बारिश', mr: 'फक्त पाऊस' }, isCorrect: false },
+          ],
+          explanation: { en: 'Rivers and lakes are the primary sources of fresh water.', hi: 'नदियाँ और झीलें मीठे पानी के प्राथमिक स्रोत हैं।', mr: 'नद्या आणि तलाव हे गोड पाण्याचे प्राथमिक स्रोत आहेत.' },
         },
         {
+          id: 'wq2',
           type: 'shortAnswer',
-          prompt: { en: 'Name one water conservation technique', hi: 'एक जल संरक्षण तकनीक का नाम बताएं', mr: 'एक जल संरक्षण तंत्र नाव द्या' },
+          text: { en: 'Name one water conservation technique', hi: 'एक जल संरक्षण तकनीक का नाम बताएं', mr: 'एक जल संरक्षण तंत्र नाव द्या' },
           correctAnswer: 'rainwater harvesting',
+          explanation: { en: 'Rainwater harvesting is a common water conservation method.', hi: 'वर्षा जल संचयन एक सामान्य जल संरक्षण विधि है।', mr: 'पावसाचे पाणी संचयन हे एक सामान्य जल संरक्षण पद्धत आहे.' },
         },
       ],
       solutionSteps: [
@@ -487,15 +495,23 @@ async function seedData({ wipe = true } = {}) {
       coinReward: 60,
       questions: [
         {
+          id: 'cq1',
           type: 'mcq',
-          prompt: { en: 'If a field has 5 rows of 20 plants each, how many plants total?', hi: 'यदि एक खेत में 5 पंक्तियों में 20 पौधे हैं, तो कुल कितने पौधे हैं?', mr: 'जर एका शेतात 5 पंक्तीत 20 रोपे असतील तर एकूण किती रोपे?' },
-          choices: { en: ['100', '105', '95', '150'], hi: ['100', '105', '95', '150'] },
-          correctAnswer: 0,
+          text: { en: 'If a field has 5 rows of 20 plants each, how many plants total?', hi: 'यदि एक खेत में 5 पंक्तियों में 20 पौधे हैं, तो कुल कितने पौधे हैं?', mr: 'जर एका शेतात 5 पंक्तीत 20 रोपे असतील तर एकूण किती रोपे?' },
+          options: [
+            { label: { en: '100', hi: '100', mr: '100' }, isCorrect: true },
+            { label: { en: '105', hi: '105', mr: '105' }, isCorrect: false },
+            { label: { en: '95', hi: '95', mr: '95' }, isCorrect: false },
+            { label: { en: '150', hi: '150', mr: '150' }, isCorrect: false },
+          ],
+          explanation: { en: '5 rows × 20 plants = 100 plants total.', hi: '5 पंक्ति × 20 पौधे = 100 पौधे कुल।', mr: '5 पंक्ती × 20 रोपे = 100 रोपे एकूण.' },
         },
         {
+          id: 'cq2',
           type: 'numeric',
-          prompt: { en: 'A farmer harvests 200 kg of wheat from 4 fields. How much per field?', hi: 'एक किसान 4 खेतों से 200 किग्रा गेहूं की कटाई करता है। प्रति खेत कितना?', mr: 'एक शेतकरी 4 शेतांमधून 200 किग्रा गहू कापतो. प्रति शेत किती?' },
-          correctAnswer: 50,
+          text: { en: 'A farmer harvests 200 kg of wheat from 4 fields. How much per field?', hi: 'एक किसान 4 खेतों से 200 किग्रा गेहूं की कटाई करता है। प्रति खेत कितना?', mr: 'एक शेतकरी 4 शेतांमधून 200 किग्रा गहू कापतो. प्रति शेत किती?' },
+          correctValue: 50,
+          explanation: { en: '200 ÷ 4 = 50 kg per field.', hi: '200 ÷ 4 = 50 किग्रा प्रति खेत।', mr: '200 ÷ 4 = 50 किग्रा प्रति शेत.' },
         },
       ],
       solutionSteps: [
@@ -520,10 +536,16 @@ async function seedData({ wipe = true } = {}) {
       coinReward: 75,
       questions: [
         {
+          id: 'mq1',
           type: 'mcq',
-          prompt: { en: 'What is the process of combining chemicals called?', hi: 'रसायनों को जोड़ने की प्रक्रिया को क्या कहा जाता है?', mr: 'रसायने एकत्र करण्याच्या प्रक्रियेला काय म्हणतात?' },
-          choices: { en: ['Mixing', 'Reaction', 'Combustion', 'Evaporation'], hi: ['मिलाना', 'प्रतिक्रिया', 'दहन', 'वाष्पीकरण'] },
-          correctAnswer: 1,
+          text: { en: 'What is the process of combining chemicals called?', hi: 'रसायनों को जोड़ने की प्रक्रिया को क्या कहा जाता है?', mr: 'रसायने एकत्र करण्याच्या प्रक्रियेला काय म्हणतात?' },
+          options: [
+            { label: { en: 'Mixing', hi: 'मिलाना', mr: 'मिश्रण' }, isCorrect: false },
+            { label: { en: 'Reaction', hi: 'प्रतिक्रिया', mr: 'प्रतिक्रिया' }, isCorrect: true },
+            { label: { en: 'Combustion', hi: 'दहन', mr: 'ज्वलन' }, isCorrect: false },
+            { label: { en: 'Evaporation', hi: 'वाष्पीकरण', mr: 'वाष्पीभवन' }, isCorrect: false },
+          ],
+          explanation: { en: 'A chemical reaction is the process where chemicals combine and transform.', hi: 'रासायनिक प्रतिक्रिया वह प्रक्रिया है जहाँ रसायन मिलते हैं और बदलते हैं।', mr: 'रासायनिक प्रतिक्रिया ही प्रक्रिया आहे जेथे रसायने एकत्र येतात आणि परिवर्तित होतात.' },
         },
       ],
       solutionSteps: [
@@ -542,10 +564,20 @@ async function seedData({ wipe = true } = {}) {
   const today = new Date().toISOString().split('T')[0]
   await DailyChallenge.create({
     date: today,
+    title: { en: 'Math Sprint', hi: 'गणित स्प्रिंट', mr: 'गणित स्प्रिंट' },
+    description: { en: 'Solve a quick multiplication problem!', hi: 'एक त्वरित गुणा की समस्या हल करें!', mr: 'एक जलद गुणाकाराची समस्या सोडवा!' },
+    content: { en: 'Use your multiplication skills to find the answer.', hi: 'उत्तर खोजने के लिए अपने गुणा कौशल का उपयोग करें।', mr: 'उत्तर शोधण्यासाठी तुमच्या गुणाकार कौशल्याचा वापर करा.' },
     question: { en: 'What is 25 × 4?', hi: '25 × 4 क्या है?', mr: '25 × 4 काय आहे?' },
-    options: { en: ['100', '104', '96', '120'], hi: ['100', '104', '96', '120'], mr: ['100', '104', '96', '120'] },
-    correctAnswer: 0,
+    options: [
+      { label: '100', isCorrect: true },
+      { label: '104', isCorrect: false },
+      { label: '96', isCorrect: false },
+      { label: '120', isCorrect: false },
+    ],
+    correctAnswer: '100',
+    explanation: { en: '25 × 4 = 100. Think of it as 25 × 2 × 2 = 50 × 2 = 100.', hi: '25 × 4 = 100. इसे 25 × 2 × 2 = 50 × 2 = 100 के रूप में सोचें।', mr: '25 × 4 = 100. हे 25 × 2 × 2 = 50 × 2 = 100 असे समजा.' },
     type: 'quick-math',
+    difficulty: 1,
     xpReward: 20,
     coinReward: 10,
     streakMultiplier: 1.5,
@@ -576,7 +608,7 @@ async function seedData({ wipe = true } = {}) {
     },
   ])
 
-  return { students: studentsCreated, teachers: [teacher1, teacher2] }
+  return { students: studentsCreated, teachers: [teacher1, teacher2], student: studentsCreated[0], teacher: teacher1 }
 }
 
 module.exports = { seedData }

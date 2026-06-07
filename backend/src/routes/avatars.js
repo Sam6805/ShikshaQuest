@@ -1,12 +1,12 @@
 const express = require('express')
 const { AvatarTemplate } = require('../models/AvatarTemplate')
 const { User } = require('../models/User')
-const { authenticate } = require('../middleware/auth')
+const { requireAuth } = require('../middleware/auth')
 
 const router = express.Router()
 
 // GET all avatar templates
-router.get('/', authenticate, async (req, res, next) => {
+router.get('/', requireAuth, async (req, res, next) => {
   try {
     const avatars = await AvatarTemplate.find({ active: true })
     res.json(avatars)
@@ -16,7 +16,7 @@ router.get('/', authenticate, async (req, res, next) => {
 })
 
 // GET avatar by ID
-router.get('/:id', authenticate, async (req, res, next) => {
+router.get('/:id', requireAuth, async (req, res, next) => {
   try {
     const avatar = await AvatarTemplate.findOne({ id: req.params.id, active: true })
     if (!avatar) {
@@ -29,7 +29,7 @@ router.get('/:id', authenticate, async (req, res, next) => {
 })
 
 // POST select avatar
-router.post('/select/:avatarId', authenticate, async (req, res, next) => {
+router.post('/select/:avatarId', requireAuth, async (req, res, next) => {
   try {
     const avatar = await AvatarTemplate.findOne({ id: req.params.avatarId, active: true })
     if (!avatar) {
