@@ -74,7 +74,7 @@ export default function STEMFunFactWidget({
     innovation: '💡',
   }
 
-  const lang = language as keyof typeof (fact?.title || { en: '' })
+  const lang = (language || 'en') as string
 
   if (loading) return <div className="p-4 text-center">Loading fact...</div>
   if (error && !fact) return <div className="p-4 text-red-600 text-center">{error}</div>

@@ -16,16 +16,29 @@ export class ApiError extends Error {
   }
 }
 
+function getStoredToken(): string | null {
+  try {
+    const raw = localStorage.getItem('stemquest.auth')
+    if (!raw) return null
+    const parsed = JSON.parse(raw)
+    return parsed?.token ?? null
+  } catch {
+    return null
+  }
+}
+
 export async function apiFetch<T>(
   path: string,
   opts: RequestInit & { token?: string | null } = {},
 ): Promise<T> {
   const url = `${API_BASE_URL}${path}`
+  const token = opts.token ?? getStoredToken()
+  
   const res = await fetch(url, {
     ...opts,
     headers: {
       'Content-Type': 'application/json',
-      ...(opts.token ? { Authorization: `Bearer ${opts.token}` } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(opts.headers ?? {}),
     },
   })
@@ -42,4 +55,22 @@ export async function apiFetch<T>(
 
   return body as T
 }
+
+// API client for gamification services
+const apiClient = {
+  get: <T,>(path: string) => apiFetch<T>(path, { method: 'GET' }),
+  post: <T,>(path: string, data?: unknown) =>
+    apiFetch<T>(path, {
+      method: 'POST',
+      body: data ? JSON.stringify(data) : undefined,
+    }),
+  put: <T,>(path: string, data?: unknown) =>
+    apiFetch<T>(path, {
+      method: 'PUT',
+      body: data ? JSON.stringify(data) : undefined,
+    }),
+  delete: <T,>(path: string) => apiFetch<T>(path, { method: 'DELETE' }),
+}
+
+export default apiClient
 

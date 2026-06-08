@@ -27,7 +27,9 @@
 
 @layer components {
   .card {
-    @apply rounded-xl2 bg-white shadow-card ring-1 ring-slate-900/5;
+    @apply bg-white ring-1 ring-slate-900/5;
+    border-radius: 1.25rem;
+    box-shadow: 0 12px 28px rgba(2, 6, 23, 0.10);
   }
   :root.dark .card {
     @apply bg-slate-900 ring-slate-50/10;

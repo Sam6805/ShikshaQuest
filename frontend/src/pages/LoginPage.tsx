@@ -46,8 +46,7 @@ export function LoginPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md">
-      <div className="card p-6">
+    <div className="card p-6">
         <div className="text-2xl font-extrabold">{t('login')}</div>
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
           Demo Accounts:
@@ -99,7 +98,6 @@ export function LoginPage() {
             {t('register')}
           </Link>
         </div>
-      </div>
     </div>
   )
 }

@@ -1,11 +1,11 @@
 const express = require('express')
 const { STEMFunFact } = require('../models/STEMFunFact')
-const { authenticate } = require('../middleware/auth')
+const { requireAuth } = require('../middleware/auth')
 
 const router = express.Router()
 
 // GET random fun fact
-router.get('/random', authenticate, async (req, res, next) => {
+router.get('/random', requireAuth, async (req, res, next) => {
   try {
     const category = req.query.category || null // science, math, coding, innovation
 
@@ -33,7 +33,7 @@ router.get('/random', authenticate, async (req, res, next) => {
 })
 
 // GET all fun facts with pagination
-router.get('/', authenticate, async (req, res, next) => {
+router.get('/', requireAuth, async (req, res, next) => {
   try {
     const page = parseInt(req.query.page) || 1
     const limit = parseInt(req.query.limit) || 10
@@ -70,7 +70,7 @@ router.get('/', authenticate, async (req, res, next) => {
 })
 
 // GET fun fact by ID
-router.get('/:id', authenticate, async (req, res, next) => {
+router.get('/:id', requireAuth, async (req, res, next) => {
   try {
     const fact = await STEMFunFact.findById(req.params.id)
     if (!fact) {
@@ -87,7 +87,7 @@ router.get('/:id', authenticate, async (req, res, next) => {
 })
 
 // POST like fun fact
-router.post('/:id/like', authenticate, async (req, res, next) => {
+router.post('/:id/like', requireAuth, async (req, res, next) => {
   try {
     const fact = await STEMFunFact.findById(req.params.id)
     if (!fact) {
