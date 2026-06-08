@@ -24,20 +24,20 @@ The following demo accounts have been seeded:
 #### **Students** (8 total)
 | Name | Email | Password | XP | Progress | Quiz Score |
 |------|-------|----------|-----|----------|------------|
-| Ashita Rathod | ashita@stemquest.com | student123 | 180 | 92% | 19/20 |
-| Tanmyee Chandajkar | tanmyee@stemquest.com | student123 | 170 | 88% | 18/20 |
-| Venkatesh Machanwar | venkatesh@stemquest.com | student123 | 165 | 85% | 17/20 |
-| Vaibhav Paike | vaibhav@stemquest.com | student123 | 150 | 80% | 16/20 |
-| Bhakti Jadhav | bhakti@stemquest.com | student123 | 145 | 78% | 15/20 |
-| Rudrayani Delmade | rudrayani@stemquest.com | student123 | 140 | 75% | 15/20 |
-| Shrija Bodhankar | shrija@stemquest.com | student123 | 130 | 72% | 14/20 |
-| Manasvi Udawant | manasvi@stemquest.com | student123 | 120 | 68% | 13/20 |
+| Ashita | ashita@stemquest.com | student123 | 180 | 92% | 19/20 |
+| Tanmyee | tanmyee@stemquest.com | student123 | 170 | 88% | 18/20 |
+| Venkatesh | venkatesh@stemquest.com | student123 | 165 | 85% | 17/20 |
+| Vaibhav | vaibhav@stemquest.com | student123 | 150 | 80% | 16/20 |
+| Bhakti | bhakti@stemquest.com | student123 | 145 | 78% | 15/20 |
+| Rudrayani | rudrayani@stemquest.com | student123 | 140 | 75% | 15/20 |
+| Shrija | shrija@stemquest.com | student123 | 130 | 72% | 14/20 |
+| Manasvi | manasvi@stemquest.com | student123 | 120 | 68% | 13/20 |
 
 #### **Teachers** (2 total)
 | Name | Email | Password |
 |------|-------|----------|
-| Jayshree Wadje | jayshree@stemquest.com | teacher123 |
-| Manisha Manjramkar | manisha@stemquest.com | teacher123 |
+| Jayshree | jayshree@stemquest.com | teacher123 |
+| Manisha | manisha@stemquest.com | teacher123 |
 
 ### 4. **API Endpoints**
 
